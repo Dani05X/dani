@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 4 – Layout & schermenwerking</title>
+
+  <link rel="icon" type="image/png" href="assets/Favicon/lily.png" />
+  <link href="./dist/output.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    /* ===========================================
+       ✅ WEEK 4: ZELFDE STRUCTUUR ALS WEEK 3
+       - nav hover (oranje) overal
+       - actieve week via <strong> (zonder <a>)
+       - dropdown fix: Week 8/9/10 niet afkappen
+       =========================================== */
+
+    /* ✅ NAV (zelfde als Week 3) */
+    nav ul{ list-style:none; padding-left:0; margin:0; }
+    nav ul li{ margin-bottom:8px; }
+
+    nav a{
+      color:#000 !important;
+      font-weight:600;
+      text-decoration:none;
+      display:inline-block;
+      padding:4px 6px;
+      border-radius:8px;
+      transition:.18s ease;
+    }
+    nav a:hover{
+      color:#F79A6A !important;
+      background:rgba(247,154,106,0.10);
+      text-decoration:none;
+    }
+
+    /* ✅ actieve pagina (duidelijk) */
+    nav strong{
+      display:inline-block;
+      padding:4px 6px;
+      border-radius:8px;
+      color:#F79A6A !important;
+      background:rgba(247,154,106,0.10) !important;
+      font-weight:800;
+    }
+
+    /* ✅ FIX: voorkomt clipping (Week 8/9/10) */
+    .panel.panel-nav,
+    nav.panel.panel-nav,
+    .panel-nav{
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .panel-nav ul,
+    .panel-nav li{
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+
+    /* dropdown */
+    nav.panel{ overflow:visible !important; }
+    .dropdown{ position: relative; }
+    .dropdown-btn{
+      color:#000;
+      font-weight:700;
+      background:none;
+      border:none;
+      padding:4px 6px;
+      border-radius:8px;
+      cursor:pointer;
+      transition:.18s ease;
+    }
+    .dropdown-btn:hover{
+      color:#F79A6A;
+      background:rgba(247,154,106,0.10);
+    }
+
+    .dropdown-content{
+      display:none;
+      margin-top:8px;
+      padding-left:12px;
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .dropdown.open .dropdown-content{ display:block; }
+
+    .dropdown-content a{
+      display:inline-block;
+      padding:4px 6px;
+      border-radius:8px;
+      transition:.18s ease;
+      text-decoration:none;
+      line-height:1.35;
+    }
+    .dropdown-content a:hover{
+      color:#F79A6A;
+      background:rgba(247,154,106,0.10);
+      text-decoration:none;
+    }
+
+    /* =========================
+       ✅ HEADER + TAAL (zoals Week 3)
+    ========================= */
+    .header-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+    .header-left{ min-width:0; }
+    .subtitle{ color:#6b6b6b; font-size:14px; margin-top:6px; }
+
+    .lang-area{
+      display:flex; flex-direction:column; align-items:flex-end; gap:6px; padding-top:2px;
+      -webkit-user-select:none;
+      -ms-user-select:none;
+      user-select:none;
+    }
+    .lang-label{ font-size:12px; letter-spacing:0.3px; font-weight:800; color:#777; text-transform:uppercase; }
+    .lang-switch{ display:flex; gap:8px; padding:0; background:transparent; border:none; }
+    .lang-switch button{
+      background:none; border:none; cursor:pointer; font-weight:900; font-size:13px; color:#777;
+      padding:4px 6px; border-radius:8px; transition:0.2s ease;
+    }
+    .lang-switch button:hover{ color:#F79A6A; background:rgba(247,154,106,0.10); }
+    .lang-switch button.active{ color:#F79A6A; text-decoration:underline; background:transparent; }
+
+    /* =========================
+       ✅ WEEK 4: dropdown + groepen (zoals jij had)
+    ========================= */
+    .screen-dropdown{ margin-top: 14px; }
+
+    .screen-dropdown-btn{
+      width: 100%;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: #fff;
+      padding: 14px 16px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      transition: 0.18s ease;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    .screen-dropdown-btn:hover{
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.10);
+    }
+
+    .screen-dd-left{
+      display:flex;
+      flex-direction:column;
+      gap: 3px;
+      min-width:0;
+      text-align:left;
+    }
+    .screen-dd-title{
+      font-weight: 900;
+      font-size: 16px;
+      color: #111;
+      line-height: 1.1;
+      text-transform: lowercase;
+    }
+    .screen-dd-sub{
+      font-size: 13px;
+      color: #777;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .screen-dd-icon{
+      flex: 0 0 auto;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border:none;
+      background: #f5a77d;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+    }
+    .screen-dd-icon svg{
+      width: 18px;
+      height: 18px;
+      transform: rotate(0deg);
+      transition: 0.18s ease;
+      fill: #fff;
+    }
+    .screen-dropdown.open .screen-dd-icon svg{ transform: rotate(180deg); }
+    .screen-dropdown-panel{ margin-top: 12px; }
+
+    details.group{
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+      background: #fff;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    details.group > summary{
+      list-style: none;
+      cursor: pointer;
+      padding: 14px 16px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      background: #fffaf6;
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      -webkit-user-select: none;
+      user-select: none;
+    }
+    details.group > summary::-webkit-details-marker{ display:none; }
+
+    .group-summary-left{
+      display:flex;
+      flex-direction:column;
+      gap: 2px;
+      min-width:0;
+    }
+    .group-title{
+      font-weight: 900;
+      font-size: 15px;
+      color: #111;
+      line-height: 1.15;
+    }
+    .group-sub{
+      font-size: 13px;
+      color: #777;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .group-chev{
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(247,154,106,0.18);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex: 0 0 auto;
+      border: 1px solid rgba(247,154,106,0.20);
+    }
+    .group-chev span{
+      display:inline-block;
+      font-size: 16px;
+      font-weight: 900;
+      color: #b0602f;
+      transform: rotate(0deg);
+      transition: 0.18s ease;
+    }
+    details.group[open] .group-chev span{ transform: rotate(180deg); }
+
+    .group-body{ padding: 12px 12px 14px; background: #fff; }
+
+    .w4-montage-card{
+      width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(0,0,0,0.08);
+      background: #fff;
+      padding: 14px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .w4-montage-title{
+      font-weight: 900;
+      font-size: 16px;
+      color: #111;
+      text-transform: lowercase;
+    }
+    .w4-montage-sub{ font-size: 13px; font-weight: 700; color: #777; }
+    .w4-montage-img{
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid rgba(0,0,0,0.06);
+      display: block;
+    }
+
+    .w4-structure{ display:flex; flex-direction:column; gap: 10px; }
+    .w4-structure p{ margin: 0; line-height: 1.75; color: #2b2b2b; font-weight: 500; }
+    .w4-structure strong{ font-weight: 900; color: #111; }
+    .w4-structure-list{ margin: 0; padding-left: 18px; display: grid; gap: 8px; }
+    .w4-structure-list li{ line-height: 1.7; color: #2b2b2b; font-weight: 500; }
+
+    /* ✅ Modal + zoom (zoals jij had) */
+    .image-modal{
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+      z-index: 9999;
+    }
+    .image-modal.open{ display:block; }
+    .image-modal-bg{ position:absolute; inset:0; }
+
+    .image-modal-close{
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: none;
+      background: #fff;
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 10000;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    }
+
+    .zoom-controls{
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      display:flex;
+      gap:10px;
+      z-index: 10000;
+    }
+    .zoom-btn{
+      width:44px;
+      height:44px;
+      border-radius:999px;
+      border:none;
+      background:#fff;
+      cursor:pointer;
+      font-size:22px;
+      font-weight:900;
+      color:#b0602f;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+      transition:0.18s ease;
+    }
+    .zoom-btn:hover{ transform: translateY(-1px); }
+    .zoom-btn:disabled{ opacity:0.45; cursor:default; transform:none; }
+
+    .image-modal-content{
+      position: relative;
+      height: 100vh;
+      padding: 72px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-x pan-y;
+      gap: 12px;
+    }
+
+    .image-modal-img{
+      display:block;
+      height:auto;
+      max-width:none;
+      max-height:none;
+      border-radius: 18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      background: #fff;
+      transition: width .16s ease;
+    }
+
+    .image-modal-caption{
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      opacity: 0.95;
+      text-align:center;
+      max-width:92vw;
+      line-height: 1.35;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+      padding-bottom: 8px;
+    }
+
+    .week-nav-bar--between{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 18px;
+      width: 100%;
+    }
+    @media (max-width: 700px){
+      .week-nav-bar--between{ flex-direction: column; align-items: stretch; }
+      .week-nav-bar--between .week-nav-link{ text-align:center; }
+    }
+  </style>
+</head>
+
+<body class="week-page week4">
+<div class="box">
+
+  <!-- ✅ HEADER zoals Week 3 (zoals je screenshot) -->
+  <header class="panel site-header">
+    <div class="header-top">
+      <div class="header-left">
+        <h1 data-i18n="siteTitle">Week 4</h1>
+        <p class="subtitle">Daniëlla Ezigbo</p>
+      </div>
+
+      <div class="lang-area" aria-label="Taalkeuze">
+        <div class="lang-label" data-i18n="langLabel">Taalkeuze</div>
+        <div class="lang-switch">
+          <button type="button" data-lang="nl" aria-label="Nederlands">NL</button>
+          <button type="button" data-lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-lang="de" aria-label="Deutsch">DE</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ✅ NAV zoals Week 3 (met Contact + active week correct) -->
+  <nav class="panel panel-nav" aria-label="Navigatie">
+    <ul>
+      <li><a data-page-link href="index.html" data-i18n="navHome">Homepage</a></li>
+      <li><a data-page-link href="page.html" data-i18n="navAbout">Over deze website</a></li>
+      <li><a data-page-link href="contact.html" data-i18n="navContact">Contact</a></li>
+
+      <li class="dropdown">
+        <button class="dropdown-btn" type="button" aria-expanded="false" data-i18n="navWeeks">Weken</button>
+        <ul class="dropdown-content" aria-label="Weeknavigatie">
+          <li><a data-page-link href="Week1.html" data-i18n="week1">Week1</a></li>
+          <li><a data-page-link href="Week2.html" data-i18n="week2">Week2</a></li>
+          <li><a data-page-link href="Week3.html" data-i18n="week3">Week3</a></li>
+
+          <!-- ✅ actieve week: strong (zonder <a>) -->
+          <li><strong data-i18n="week4">Week4</strong></li>
+
+          <li><a data-page-link href="Week5.html" data-i18n="week5">Week5</a></li>
+          <li><a data-page-link href="Week6.html" data-i18n="week6">Week6</a></li>
+          <li><a data-page-link href="Week7.html" data-i18n="week7">Week7</a></li>
+          <li><a data-page-link href="Week8.html" data-i18n="week8">Week8</a></li>
+          <li><a data-page-link href="Week9.html" data-i18n="week9">Week9</a></li>
+          <li><a data-page-link href="Week10.html" data-i18n="week10">Week10</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="panel">
+
+    <h2 data-i18n="pageTitle">Week 4 – Layout & schermenwerking</h2>
+    <p class="page-breadcrumb" data-i18n="breadcrumb">Ontwerp &gt; Prototyping &gt; Week 4</p>
+
+    <p class="week-meta">
+      <span class="pill" data-i18n="pill">Layout & schermen</span>
+      <span data-i18n="metaText">De interface is uitgewerkt als één samenhangende gebruikersflow.</span>
+    </p>
+
+    <section class="section week-summary-card">
+      <div class="week-summary-title" data-i18n="summaryTitle">Kernpunten van deze week</div>
+      <div class="week-summary-sub" data-i18n="summarySub">Van schermontwerp naar een duidelijk, samenhangend geheel</div>
+      <ul class="week-summary-list">
+        <li data-i18n="sum1">De lay-out is uitgewerkt in meerdere schermen met een duidelijke structuur en consistente opbouw.</li>
+        <li data-i18n="sum2">De schermen tonen de volledige gebruikersflow en maken de navigatie tussen kernonderdelen herkenbaar.</li>
+        <li data-i18n="sum3">Door gerichte groepering blijft het ontwerp overzichtelijk en wordt visuele drukte beperkt.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h3 data-i18n="goalTitle">Doel van week 4</h3>
+      <p data-i18n="goalText">
+        In week 4 is het concept visueel uitgewerkt tot een volledige lay-out, verspreid over meerdere schermen.
+        De schermen vormen samen één duidelijke flow, waarbij de opbouw en plaatsing van onderdelen consistent blijft.
+        Deze aanpak ondersteunt een overzichtelijke presentatie van de interface en maakt de samenhang tussen functies zichtbaar.
+      </p>
+    </section>
+
+    <section class="section">
+      <h3 data-i18n="screensTitle">Schermen</h3>
+
+      <div class="screen-dropdown" id="screenDropdown">
+        <button class="screen-dropdown-btn" type="button" aria-expanded="false">
+          <span class="screen-dd-left">
+            <span class="screen-dd-title" data-i18n="screensWorkTitle">schermenwerking</span>
+            <span class="screen-dd-sub" data-i18n="toggle">in-/uitklappen</span>
+          </span>
+
+          <span class="screen-dd-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.41 14.59 12 10l4.59 4.59L18 13.17 12 7.17l-6 6z"></path>
+            </svg>
+          </span>
+        </button>
+
+        <div class="screen-dropdown-panel" hidden>
+
+          <details class="group">
+            <summary class="group-summary">
+              <span class="group-summary-left">
+                <span class="group-title" data-i18n="g1Title">Overzicht van de uitgewerkte schermen</span>
+                <span class="group-sub" data-i18n="g1Sub">complete lay-out in één beeld</span>
+              </span>
+              <span class="group-chev" aria-hidden="true"><span>˄</span></span>
+            </summary>
+
+            <div class="group-body">
+              <button
+                class="w4-montage-card modal-item"
+                type="button"
+                data-full="assets/imgs/schermen%20werking.jpeg"
+                data-caption=""
+                data-caption-nl="Overzicht van de uitgewerkte schermen (week 4)"
+                data-caption-fr="Aperçu des écrans finalisés (semaine 4)"
+                data-caption-de="Übersicht der ausgearbeiteten Screens (Woche 4)">
+                <span class="w4-montage-title" data-i18n="montageTitle">schermenoverzicht</span>
+                <span class="w4-montage-sub" data-i18n="clickOpen">Klik om te openen</span>
+
+                <img
+                  class="w4-montage-img"
+                  src="assets/imgs/schermen%20werking.jpeg"
+                  alt="Montage: overzicht van alle schermen in week 4" />
+              </button>
+            </div>
+          </details>
+
+          <details class="group">
+            <summary class="group-summary">
+              <span class="group-summary-left">
+                <span class="group-title" data-i18n="g2Title">Structuur en indeling</span>
+                <span class="group-sub" data-i18n="g2Sub">van losse schermen naar een herkenbare gebruikersflow</span>
+              </span>
+              <span class="group-chev" aria-hidden="true"><span>˄</span></span>
+            </summary>
+
+            <div class="group-body">
+              <div class="w4-structure">
+                <p data-i18n-html="p1">
+                  De uitwerking van week 4 bestaat uit een reeks schermen die samen één <strong>doorlopende flow</strong> vormen.
+                  In het overzicht is zichtbaar hoe de interface van een startpunt naar vervolgstappen evolueert, met een consequente opbouw van
+                  <strong>navigatie</strong>, <strong>contentzones</strong> en <strong>actieknoppen</strong>.
+                </p>
+
+                <p data-i18n-html="p2">
+                  Om het geheel leesbaar en <strong>overzichtelijk</strong> te houden, is er gekozen voor een vaste structuur die op elk scherm terugkomt.
+                  Dit versterkt de <strong>herkenbaarheid</strong> en beperkt visuele ruis, waardoor de gebruiker sneller begrijpt waar functies zich bevinden.
+                </p>
+
+                <ul class="w4-structure-list">
+                  <li data-i18n-html="l1"><strong>Consistente lay-out:</strong> herhaald gebruik van dezelfde posities voor hoofdinhoud en bedieningselementen.</li>
+                  <li data-i18n-html="l2"><strong>Duidelijke hiërarchie:</strong> belangrijke informatie komt eerst, ondersteund door contrast en typografie.</li>
+                  <li data-i18n-html="l3"><strong>Logische groepering:</strong> schermen zijn inhoudelijk geordend (toegang, hoofdschermen, zoeken/tickets en reisoverzichten).</li>
+                  <li data-i18n-html="l4"><strong>Overzichtelijke flow:</strong> de volgorde van schermen toont stap voor stap de interactie, zonder overbodige omwegen.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 data-i18n="nextTitle">Volgende stap</h3>
+      <p data-i18n="nextText">
+        In week 5 wordt de uitwerking verder verfijnd door details aan te scherpen en de presentatie van het geheel consistenter te maken.
+      </p>
+
+      <div class="week-nav-bar week-nav-bar--between">
+        <a data-page-link href="Week 3.html" class="week-nav-link" data-i18n="prevLink">← Terug naar Week 3</a>
+        <a data-page-link href="Week 5.html" class="week-nav-link" data-i18n="nextLink">Ga verder naar Week 5 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="panel">
+    <span data-i18n="footer">© 2025 Daniëlla Ezigbo – Mijn website</span>
+  </footer>
+
+</div>
+
+<div class="image-modal" id="imageModal" aria-hidden="true">
+  <div class="image-modal-bg" aria-hidden="true"></div>
+  <button class="image-modal-close" type="button" aria-label="Sluiten">×</button>
+
+  <div class="zoom-controls" aria-label="Zoom">
+    <button class="zoom-btn zoom-out" type="button" aria-label="Uitzoomen">−</button>
+    <button class="zoom-btn zoom-in" type="button" aria-label="Inzoomen">+</button>
+  </div>
+
+  <div class="image-modal-content" role="dialog" aria-modal="true" aria-label="Afbeelding">
+    <img class="image-modal-img" id="modalImg" alt="">
+    <div class="image-modal-caption" id="modalCaption"></div>
+  </div>
+</div>
+
+<script>
+  /* ✅ Dropdown "Weken" – EXACT zoals Week 3 (stabiel + buitenklik sluit + escape) */
+  const dropdown = document.querySelector(".dropdown");
+  const dropdownBtn = dropdown?.querySelector(".dropdown-btn");
+
+  if (dropdown && dropdownBtn) {
+    dropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle("open");
+      dropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", () => {
+      dropdown.classList.remove("open");
+      dropdownBtn.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        dropdown.classList.remove("open");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+</script>
+
+<script>
+  /* ✅ Schermen dropdown (blijft jouw FIX: altijd alle groepen dicht bij open + bij load) */
+  const sd = document.getElementById("screenDropdown");
+  if (sd) {
+    const btn = sd.querySelector(".screen-dropdown-btn");
+    const panel = sd.querySelector(".screen-dropdown-panel");
+
+    const closeAllGroups = () => {
+      sd.querySelectorAll('details.group[open]').forEach(d => d.removeAttribute('open'));
+    };
+
+    closeAllGroups();
+
+    btn.addEventListener("click", () => {
+      const isOpen = sd.classList.toggle("open");
+      btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      panel.hidden = !isOpen;
+      if (isOpen) closeAllGroups();
+    });
+  }
+</script>
+
+<script>
+  /* ✅ TAAL (NL/FR/DE) + links lang param (exact zoals Week 3) */
+  const I18N = {
+    nl: {
+      siteTitle: "Week 4",
+      langLabel: "Taalkeuze",
+
+      navHome: "Homepage",
+      navAbout: "Over deze website",
+      navContact: "Contact",
+      navWeeks: "Weken",
+      week1: "Week 1", week2: "Week 2", week3: "Week 3", week4: "Week 4", week5: "Week 5",
+      week6: "Week 6", week7: "Week 7", week8: "Week 8", week9: "Week 9", week10: "Week 10",
+
+      pageTitle: "Week 4 – Layout & schermenwerking",
+      breadcrumb: "Ontwerp > Prototyping > Week 4",
+      pill: "Layout & schermen",
+      metaText: "De interface is uitgewerkt als één samenhangende gebruikersflow.",
+
+      summaryTitle: "Kernpunten van deze week",
+      summarySub: "Van schermontwerp naar een duidelijk, samenhangend geheel",
+      sum1: "De lay-out is uitgewerkt in meerdere schermen met een duidelijke structuur en consistente opbouw.",
+      sum2: "De schermen tonen de volledige gebruikersflow en maken de navigatie tussen kernonderdelen herkenbaar.",
+      sum3: "Door gerichte groepering blijft het ontwerp overzichtelijk en wordt visuele drukte beperkt.",
+
+      goalTitle: "Doel van week 4",
+      goalText:
+        "In week 4 is het concept visueel uitgewerkt tot een volledige lay-out, verspreid over meerdere schermen. " +
+        "De schermen vormen samen één duidelijke flow, waarbij de opbouw en plaatsing van onderdelen consistent blijft. " +
+        "Deze aanpak ondersteunt een overzichtelijke presentatie van de interface en maakt de samenhang tussen functies zichtbaar.",
+
+      screensTitle: "Schermen",
+      screensWorkTitle: "schermenwerking",
+      toggle: "in-/uitklappen",
+
+      g1Title: "Overzicht van de uitgewerkte schermen",
+      g1Sub: "complete lay-out in één beeld",
+      montageTitle: "schermenoverzicht",
+      clickOpen: "Klik om te openen",
+
+      g2Title: "Structuur en indeling",
+      g2Sub: "van losse schermen naar een herkenbare gebruikersflow",
+
+      p1:
+        "De uitwerking van week 4 bestaat uit een reeks schermen die samen één <strong>doorlopende flow</strong> vormen. " +
+        "In het overzicht is zichtbaar hoe de interface van een startpunt naar vervolgstappen evolueert, met een consequente opbouw van " +
+        "<strong>navigatie</strong>, <strong>contentzones</strong> en <strong>actieknoppen</strong>.",
+      p2:
+        "Om het geheel leesbaar en <strong>overzichtelijk</strong> te houden, is er gekozen voor een vaste structuur die op elk scherm terugkomt. " +
+        "Dit versterkt de <strong>herkenbaarheid</strong> en beperkt visuele ruis, waardoor de gebruiker sneller begrijpt waar functies zich bevinden.",
+
+      l1: "<strong>Consistente lay-out:</strong> herhaald gebruik van dezelfde posities voor hoofdinhoud en bedieningselementen.",
+      l2: "<strong>Duidelijke hiërarchie:</strong> belangrijke informatie komt eerst, ondersteund door contrast en typografie.",
+      l3: "<strong>Logische groepering:</strong> schermen zijn inhoudelijk geordend (toegang, hoofdschermen, zoeken/tickets en reisoverzichten).",
+      l4: "<strong>Overzichtelijke flow:</strong> de volgorde van schermen toont stap voor stap de interactie, zonder overbodige omwegen.",
+
+      nextTitle: "Volgende stap",
+      nextText: "In week 5 wordt de uitwerking verder verfijnd door details aan te scherpen en de presentatie van het geheel consistenter te maken.",
+      prevLink: "← Terug naar Week 3",
+      nextLink: "Ga verder naar Week 5 →",
+      footer: "© 2025 Daniëlla Ezigbo – Mijn website"
+    },
+
+    fr: {
+      siteTitle: "Semaine 4",
+      langLabel: "Langue",
+
+      navHome: "Accueil",
+      navAbout: "À propos de ce site",
+      navContact: "Contact",
+      navWeeks: "Semaines",
+      week1: "Semaine 1", week2: "Semaine 2", week3: "Semaine 3", week4: "Semaine 4", week5: "Semaine 5",
+      week6: "Semaine 6", week7: "Semaine 7", week8: "Semaine 8", week9: "Semaine 9", week10: "Semaine 10",
+
+      pageTitle: "Semaine 4 – Mise en page & enchaînement des écrans",
+      breadcrumb: "Conception > Prototypage > Semaine 4",
+      pill: "Mise en page & écrans",
+      metaText: "L’interface a été développée comme un parcours utilisateur cohérent.",
+
+      summaryTitle: "Points clés de la semaine",
+      summarySub: "D’un design d’écran à un ensemble clair et cohérent",
+      sum1: "La mise en page a été développée sur plusieurs écrans avec une structure claire et cohérente.",
+      sum2: "Les écrans montrent l’ensemble du parcours utilisateur et rendent la navigation entre les éléments clés reconnaissable.",
+      sum3: "Un regroupement ciblé maintient la vue d’ensemble et limite la surcharge visuelle.",
+
+      goalTitle: "Objectif de la semaine 4",
+      goalText:
+        "En semaine 4, le concept a été décliné visuellement en une mise en page complète, répartie sur plusieurs écrans. " +
+        "Les écrans forment un flux clair, avec une structure et un placement des éléments cohérents. " +
+        "Cette approche facilite une présentation lisible de l’interface et met en évidence la cohérence entre les fonctions.",
+
+      screensTitle: "Écrans",
+      screensWorkTitle: "enchaînement des écrans",
+      toggle: "ouvrir / fermer",
+
+      g1Title: "Aperçu des écrans finalisés",
+      g1Sub: "mise en page complète en une seule vue",
+      montageTitle: "aperçu des écrans",
+      clickOpen: "Cliquer pour ouvrir",
+
+      g2Title: "Structure et organisation",
+      g2Sub: "des écrans isolés vers un parcours utilisateur reconnaissable",
+
+      p1:
+        "Le travail de la semaine 4 se compose d’une série d’écrans formant un <strong>flux continu</strong>. " +
+        "L’aperçu montre comment l’interface évolue d’un point de départ vers les étapes suivantes, avec une structure cohérente de " +
+        "<strong>navigation</strong>, <strong>zones de contenu</strong> et <strong>boutons d’action</strong>.",
+      p2:
+        "Pour garder l’ensemble lisible et <strong>clair</strong>, une structure fixe a été choisie et revient sur chaque écran. " +
+        "Cela renforce la <strong>reconnaissance</strong> et réduit le bruit visuel, afin que l’utilisateur comprenne plus vite où se trouvent les fonctions.",
+
+      l1: "<strong>Mise en page cohérente :</strong> réutilisation des mêmes positions pour le contenu principal et les commandes.",
+      l2: "<strong>Hiérarchie claire :</strong> l’information essentielle arrive d’abord, soutenue par le contraste et la typographie.",
+      l3: "<strong>Regroupement logique :</strong> écrans organisés par contenu (accès, écrans principaux, recherche/billets et aperçus de trajet).",
+      l4: "<strong>Flux lisible :</strong> la séquence d’écrans montre l’interaction étape par étape, sans détours inutiles.",
+
+      nextTitle: "Étape suivante",
+      nextText: "En semaine 5, l’ensemble sera encore affiné en améliorant les détails et en rendant la présentation plus cohérente.",
+      prevLink: "← Retour à la semaine 3",
+      nextLink: "Continuer vers la semaine 5 →",
+      footer: "© 2025 Daniëlla Ezigbo – Mon site"
+    },
+
+    de: {
+      siteTitle: "Woche 4",
+      langLabel: "Sprache",
+
+      navHome: "Startseite",
+      navAbout: "Über diese Website",
+      navContact: "Kontakt",
+      navWeeks: "Wochen",
+      week1: "Woche 1", week2: "Woche 2", week3: "Woche 3", week4: "Woche 4", week5: "Woche 5",
+      week6: "Woche 6", week7: "Woche 7", week8: "Woche 8", week9: "Woche 9", week10: "Woche 10",
+
+      pageTitle: "Woche 4 – Layout & Zusammenspiel der Screens",
+      breadcrumb: "Design > Prototyping > Woche 4",
+      pill: "Layout & Screens",
+      metaText: "Die Oberfläche wurde als ein zusammenhängender Nutzer-Flow ausgearbeitet.",
+
+      summaryTitle: "Kernpunkte der Woche",
+      summarySub: "Vom Screen-Design zu einem klaren, stimmigen Gesamtbild",
+      sum1: "Das Layout wurde auf mehrere Screens übertragen – mit klarer Struktur und konsistentem Aufbau.",
+      sum2: "Die Screens zeigen den vollständigen Nutzer-Flow und machen die Navigation zwischen Kernelementen wiedererkennbar.",
+      sum3: "Durch gezielte Gruppierung bleibt das Design übersichtlich und visuelle Unruhe wird reduziert.",
+
+      goalTitle: "Ziel von Woche 4",
+      goalText:
+        "In Woche 4 wurde das Konzept visuell zu einem vollständigen Layout ausgearbeitet, verteilt über mehrere Screens. " +
+        "Gemeinsam bilden die Screens einen klaren Flow, wobei Aufbau und Platzierung der Elemente konsistent bleiben. " +
+        "Das unterstützt eine übersichtliche Präsentation der Oberfläche und macht die Zusammenhänge zwischen Funktionen sichtbar.",
+
+      screensTitle: "Screens",
+      screensWorkTitle: "screen-ablauf",
+      toggle: "ein-/ausklappen",
+
+      g1Title: "Übersicht der ausgearbeiteten Screens",
+      g1Sub: "komplettes Layout in einem Bild",
+      montageTitle: "screen-übersicht",
+      clickOpen: "Zum Öffnen klicken",
+
+      g2Title: "Struktur und Aufbau",
+      g2Sub: "von einzelnen Screens zu einem wiedererkennbaren Nutzer-Flow",
+
+      p1:
+        "Die Ausarbeitung von Woche 4 besteht aus einer Reihe von Screens, die zusammen einen <strong>durchgängigen Flow</strong> bilden. " +
+        "In der Übersicht ist sichtbar, wie sich die Oberfläche vom Startpunkt zu den nächsten Schritten entwickelt – mit konsequentem Aufbau aus " +
+        "<strong>Navigation</strong>, <strong>Inhaltsbereichen</strong> und <strong>Aktionsbuttons</strong>.",
+      p2:
+        "Um alles gut lesbar und <strong>übersichtlich</strong> zu halten, wurde eine feste Struktur gewählt, die auf jedem Screen zurückkommt. " +
+        "Das stärkt die <strong>Wiedererkennbarkeit</strong> und reduziert visuelles Rauschen, sodass Nutzer schneller verstehen, wo Funktionen zu finden sind.",
+
+      l1: "<strong>Konsistentes Layout:</strong> wiederholte Nutzung derselben Positionen für Hauptinhalt und Bedienelemente.",
+      l2: "<strong>Klare Hierarchie:</strong> wichtige Informationen zuerst – unterstützt durch Kontrast und Typografie.",
+      l3: "<strong>Logische Gruppierung:</strong> Screens inhaltlich geordnet (Zugang, Hauptscreens, Suche/Tickets und Reiseübersichten).",
+      l4: "<strong>Übersichtlicher Flow:</strong> Reihenfolge zeigt die Interaktion Schritt für Schritt – ohne unnötige Umwege.",
+
+      nextTitle: "Nächster Schritt",
+      nextText: "In Woche 5 wird die Ausarbeitung weiter verfeinert, Details werden geschärft und die Präsentation insgesamt konsistenter gemacht.",
+      prevLink: "← Zurück zu Woche 3",
+      nextLink: "Weiter zu Woche 5 →",
+      footer: "© 2025 Daniëlla Ezigbo – Meine Website"
+    }
+  };
+
+  const langButtons = document.querySelectorAll(".lang-switch button");
+
+  function setInternalLinksLang(lang){
+    document.querySelectorAll("a[data-page-link]").forEach(a => {
+      try{
+        const url = new URL(a.getAttribute("href"), window.location.href);
+        url.searchParams.set("lang", lang);
+        a.setAttribute("href", url.pathname + "?" + url.searchParams.toString());
+      }catch(e){}
+    });
+  }
+
+  function getLang(){
+    const urlLang = new URLSearchParams(window.location.search).get("lang");
+    const saved = localStorage.getItem("siteLang");
+    if (urlLang && I18N[urlLang]) return urlLang;
+    if (saved && I18N[saved]) return saved;
+    return "nl";
+  }
+
+  function applyLang(lang){
+    const dict = I18N[lang] || I18N.nl;
+    document.documentElement.lang = lang;
+
+    langButtons.forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (dict[key] != null) el.textContent = dict[key];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const key = el.getAttribute("data-i18n-html");
+      if (dict[key] != null) el.innerHTML = dict[key];
+    });
+
+    /* ✅ Captions per taal */
+    document.querySelectorAll(".modal-item").forEach(item => {
+      const cap =
+        item.getAttribute(`data-caption-${lang}`) ||
+        item.getAttribute("data-caption-nl") ||
+        item.getAttribute("data-caption") ||
+        "";
+      item.dataset.caption = cap;
+    });
+
+    setInternalLinksLang(lang);
+    localStorage.setItem("siteLang", lang);
+  }
+
+  applyLang(getLang());
+  langButtons.forEach(btn => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+  });
+</script>
+
+<script>
+  /* ✅ Modal + Zoom + Scroll (jouw script ongewijzigd) */
+  const modal = document.getElementById("imageModal");
+  const modalImg = document.getElementById("modalImg");
+  const modalCaption = document.getElementById("modalCaption");
+  const closeBtn = modal.querySelector(".image-modal-close");
+  const bg = modal.querySelector(".image-modal-bg");
+  const modalContent = modal.querySelector(".image-modal-content");
+  const zoomInBtn = modal.querySelector(".zoom-in");
+  const zoomOutBtn = modal.querySelector(".zoom-out");
+
+  let baseWidth = 0;
+  let scale = 1;
+
+  const MIN_SCALE = 1;
+  const MAX_SCALE = 20;
+  const STEP = 1.2;
+
+  function updateZoomButtons(){
+    zoomOutBtn.disabled = scale <= MIN_SCALE;
+    zoomInBtn.disabled = scale >= MAX_SCALE;
+  }
+
+  function applyZoom(){
+    if (!baseWidth) return;
+    const w = Math.round(baseWidth * scale);
+    modalImg.style.width = w + "px";
+    modalImg.style.height = "auto";
+    updateZoomButtons();
+  }
+
+  function resetZoom(){
+    scale = 1;
+    baseWidth = 0;
+    modalImg.style.width = "";
+    modalContent.scrollTop = 0;
+    modalContent.scrollLeft = 0;
+    updateZoomButtons();
+  }
+
+  function openModal(src, caption){
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    modalCaption.textContent = caption || "";
+    modalImg.alt = caption || "Afbeelding";
+
+    resetZoom();
+
+    modalImg.onload = () => {
+      const start = Math.min(1100, Math.floor(window.innerWidth * 0.92));
+      baseWidth = start;
+      applyZoom();
+    };
+
+    modalImg.src = src;
+  }
+
+  function closeModal(){
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    modalImg.src = "";
+    modalCaption.textContent = "";
+    resetZoom();
+  }
+
+  document.querySelectorAll(".modal-item").forEach(btn => {
+    btn.addEventListener("click", () => openModal(btn.dataset.full, btn.dataset.caption));
+  });
+
+  closeBtn.addEventListener("click", closeModal);
+  bg.addEventListener("click", closeModal);
+
+  zoomInBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    scale = Math.min(MAX_SCALE, +(scale * STEP).toFixed(3));
+    applyZoom();
+  });
+
+  zoomOutBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    scale = Math.max(MIN_SCALE, +(scale / STEP).toFixed(3));
+    applyZoom();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (!modal.classList.contains("open")) return;
+    if (e.key === "Escape") closeModal();
+    if (e.key === "+" || e.key === "=") zoomInBtn.click();
+    if (e.key === "-" || e.key === "_") zoomOutBtn.click();
+  });
+
+  updateZoomButtons();
+</script>
+
+</body>
+</html>

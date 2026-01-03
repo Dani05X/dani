@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Week 9 – Flow en afronding</title>
+
+  <link rel="icon" type="image/png" href="assets/Favicon/lily.png" />
+  <link href="./dist/output.css" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+
+  <style>
+    /* ===========================================
+       ✅ WEEK 9: NAV DROPDOWN FIX (zoals Week 1/2/3)
+       - voorkomt afkappen van Week 8/9/10
+       - hover systeem identiek (oranje)
+       =========================================== */
+
+    .panel.panel-nav,
+    nav.panel.panel-nav,
+    .panel-nav{
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+
+    .panel-nav ul,
+    .panel-nav li{
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+
+    .dropdown{ position:relative; }
+    .dropdown-btn{
+      background:none;
+      border:none;
+      font-weight:700;
+      cursor:pointer;
+      padding:0;
+    }
+
+    .dropdown-content{
+      display:none;
+      padding-left:16px;
+      margin-top:6px;
+
+      overflow: visible !important;
+      max-height: none !important;
+      height: auto !important;
+    }
+    .dropdown.open .dropdown-content{ display:block; }
+
+    /* ✅ Hover op weken: exact het Week 1 gevoel */
+    .dropdown-content a{
+      display:inline-block;
+      padding:4px 6px;
+      border-radius:8px;
+      transition:.18s ease;
+      text-decoration:none;
+      color:#000;
+      font-weight:600;
+    }
+    .dropdown-content a:hover{
+      color:#F79A6A;
+      background:rgba(247,154,106,0.10);
+      text-decoration:none;
+    }
+
+    /* ✅ EXACT zoals je screenshots: actieve week oranje, niet klikbaar, geen underline */
+    .week-active{
+      color:#F79A6A !important;
+      font-weight:900 !important;
+      pointer-events:none;
+      cursor:default;
+      text-decoration:none !important;
+      background:rgba(247,154,106,0.10) !important;
+      padding:4px 6px;
+      border-radius:8px;
+      display:inline-block;
+    }
+    .week-active:hover{
+      color:#F79A6A !important;
+      background:rgba(247,154,106,0.10) !important;
+      text-decoration:none !important;
+    }
+
+    /* =========================
+       ✅ HEADER + TAAL (zoals Week 2/3)
+    ========================= */
+    .header-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:18px; }
+    .header-left{ min-width:0; }
+    .header-subline{ margin-top:10px; }
+
+    .lang-area{
+      display:flex; flex-direction:column; align-items:flex-end; gap:6px; padding-top:2px;
+      -webkit-user-select:none;
+      -ms-user-select:none;
+      user-select:none;
+    }
+    .lang-label{ font-size:12px; letter-spacing:0.3px; font-weight:800; color:#777; text-transform:uppercase; }
+    .lang-switch{ display:flex; gap:8px; padding:0; background:transparent; border:none; }
+    .lang-switch button{
+      background:none; border:none; cursor:pointer; font-weight:900; font-size:13px; color:#777;
+      padding:4px 6px; border-radius:8px; transition:0.2s ease;
+    }
+    .lang-switch button:hover{ color:#F79A6A; background:rgba(247,154,106,0.10); }
+    .lang-switch button.active{ color:#F79A6A; text-decoration:underline; background:transparent; }
+
+    /* =========================
+       ✅ NAV HOVER VAKJES (zoals Week 7/8 screenshots)
+       (alleen in de sidebar nav)
+    ========================= */
+    nav ul{ list-style:none; padding-left:0; margin:0; }
+    nav ul li{ margin-bottom:8px; }
+
+    .panel-nav a{
+      display:inline-block;
+      padding:4px 6px;
+      border-radius:8px;
+      transition:.18s ease;
+      text-decoration:none;
+      font-weight:600;
+      color:#000;
+    }
+    .panel-nav a:hover{
+      color:#F79A6A;
+      background:rgba(247,154,106,0.10);
+      text-decoration:none;
+    }
+    .panel-nav .dropdown-btn{
+      display:inline-block;
+      padding:4px 6px;
+      border-radius:8px;
+      transition:.18s ease;
+      color:#000;
+    }
+    .panel-nav .dropdown-btn:hover{
+      background:rgba(247,154,106,0.10);
+      color:#F79A6A;
+    }
+
+    /* =========================
+       ✅ RUIMTE TUSSEN ALINEA'S (laat jouw layout intact)
+    ========================= */
+    main.panel p{ margin: 0 0 16px; }
+    main.panel p:last-child{ margin-bottom: 0; }
+
+    /* =========================
+       ✅ NAVIGATIEKNOPPEN (afstand zoals Week 8)
+    ========================= */
+    .week-nav-bar{
+      border-top:1px solid #eee;
+      margin-top:48px;
+      padding-top:28px;
+      width:100%;
+    }
+    .week-nav-bar--between{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap: 18px;
+      width: 100%;
+    }
+    .week-nav-link{
+      padding:6px 12px;
+      background:#fff7f1;
+      border-radius:999px;
+      border:1px solid #ffb98f33;
+      text-decoration:none;
+      font-weight:600;
+      color:#000;
+      transition:0.18s ease;
+      display:inline-block;
+      white-space:nowrap;
+    }
+    .week-nav-link:hover{
+      background:#ffb98f;
+      color:#fff;
+      transform:translateY(-1px);
+      box-shadow:0 6px 16px rgba(0,0,0,0.12);
+    }
+
+    @media (max-width: 700px){
+      .week-nav-bar--between{
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .week-nav-bar--between .week-nav-link{ text-align:center; }
+    }
+
+    /* ✅ KERNPUNTEN-KADER (oranje, zoals Week 8) */
+    .week-summary-card{
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 16px;
+      background: #fffaf6;
+      padding: 18px 18px 14px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+      margin-top: 18px;
+    }
+    .week-summary-title{
+      font-weight: 900;
+      font-size: 16px;
+      color: #111;
+      margin-bottom: 4px;
+    }
+    .week-summary-sub{
+      font-weight: 800;
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 10px;
+    }
+    .week-summary-list{
+      margin: 0;
+      padding-left: 18px;
+      color: #333;
+      font-size: 14px;
+      line-height: 1.6;
+      font-weight: 600;
+    }
+    .week-summary-list li{ margin: 8px 0; }
+  </style>
+</head>
+
+<body class="week-page week9">
+<div class="box">
+
+  <header class="panel site-header">
+    <div class="header-top">
+      <div class="header-left">
+        <!-- ✅ screenshot gedrag: grote titel = Week 9 -->
+        <h1 data-i18n="siteTitle">Week 9</h1>
+
+        <!-- ✅ FIX: Prototyping Tools 1 weg, alleen je naam -->
+        <p class="page-breadcrumb site-subtitle header-subline" data-i18n="siteSubline">Daniëlla Ezigbo</p>
+      </div>
+
+      <div class="lang-area" aria-label="Taalkeuze">
+        <div class="lang-label" data-i18n="langLabel">Taalkeuze</div>
+        <div class="lang-switch">
+          <button type="button" data-lang="nl" aria-label="Nederlands">NL</button>
+          <button type="button" data-lang="fr" aria-label="Français">FR</button>
+          <button type="button" data-lang="de" aria-label="Deutsch">DE</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="panel panel-nav">
+    <ul>
+      <li><a href="index.html" data-i18n="navHome">Homepage</a></li>
+      <li><a href="page.html" data-i18n="navAbout">Over deze website</a></li>
+
+      <!-- ✅ screenshot: Contact staat boven Weken -->
+      <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+
+      <li class="dropdown">
+        <button class="dropdown-btn" type="button" aria-expanded="false" data-i18n="navWeeks">Weken</button>
+        <ul class="dropdown-content" aria-label="Weeknavigatie">
+          <li><a href="Week1.html" data-i18n="week1">Week1</a></li>
+          <li><a href="Week2.html" data-i18n="week2">Week2</a></li>
+          <li><a href="Week3.html" data-i18n="week3">Week3</a></li>
+          <li><a href="Week4.html" data-i18n="week4">Week4</a></li>
+          <li><a href="Week5.html" data-i18n="week5">Week5</a></li>
+          <li><a href="Week6.html" data-i18n="week6">Week6</a></li>
+          <li><a href="Week7.html" data-i18n="week7">Week7</a></li>
+          <li><a href="Week8.html" data-i18n="week8">Week8</a></li>
+
+          <!-- ✅ FIX: actief = oranje + niet klikbaar -->
+          <li><a href="Week9.html" class="week-active" aria-current="page" data-i18n="week9">Week9</a></li>
+
+          <li><a href="Week10.html" data-i18n="week10">Week10</a></li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="panel">
+
+    <h2 data-i18n="pageTitle">Week 9 – Flow en afronding</h2>
+    <p class="page-breadcrumb" data-i18n="breadcrumb">Ontwerp &gt; Prototyping &gt; Week 9</p>
+
+    <p class="week-meta">
+      <span class="pill" data-i18n="pill">Flowcontrole</span>
+      <span data-i18n="metaText">De gebruikersflow is nagekeken en verfijnd op logica en consistentie.</span>
+    </p>
+
+    <section class="section week-summary-card">
+      <div class="week-summary-title" data-i18n="summaryTitle">Kernpunten van deze week</div>
+      <div class="week-summary-sub" data-i18n="summarySub">Van afzonderlijke schermen naar één duidelijke, controleerbare flow</div>
+      <ul class="week-summary-list">
+        <li data-i18n-html="sum1">De volledige flow is getest van <strong>inloggen</strong> tot <strong>ticketselectie</strong> en <strong>bevestiging</strong>.</li>
+        <li data-i18n-html="sum2">Overgangen tussen schermen zijn nagekeken op <strong>logische volgorde</strong> en <strong>duidelijke navigatie</strong>.</li>
+        <li data-i18n-html="sum3">Tekst, knoppen en details zijn verfijnd om <strong>consistentie</strong> en <strong>begrijpelijkheid</strong> te versterken.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h3 data-i18n="sec1Title">Doel en verwachtingen</h3>
+
+      <p data-i18n-html="sec1P1">
+        In week 9 lag de nadruk op het <strong>functioneel correct maken van de volledige gebruikersflow</strong>.
+        Het prototype diende aan te tonen dat een gebruiker de kernstappen vlot kan doorlopen: <strong>inloggen</strong>,
+        <strong>reis zoeken</strong>, <strong>ticket kiezen</strong> en het proces <strong>afronden</strong>.
+      </p>
+
+      <p data-i18n-html="sec1P2">
+        Er werd verwacht dat elke stap een <strong>duidelijke vervolgstap</strong> aanbiedt, dat de interface <strong>consistent</strong> blijft,
+        en dat er geen onlogische sprongen of dubbelzinnige keuzes in het traject voorkomen.
+      </p>
+    </section>
+
+    <section class="section">
+      <h3 data-i18n="sec2Title">Aanpak</h3>
+
+      <p data-i18n-html="sec2P1">
+        De volledige appflow is systematisch doorlopen en gecontroleerd op <strong>volledigheid</strong>, <strong>consistentie</strong> en <strong>begrijpelijkheid</strong>.
+        Hierbij is specifiek gekeken naar de samenhang tussen <strong>accountstappen</strong> en <strong>ticketstappen</strong>,
+        zodat het traject aanvoelt als één logisch geheel.
+      </p>
+
+      <p data-i18n-html="sec2P2">
+        Daarnaast zijn microteksten, knoppen en terugkoppeling nagekeken, zodat gebruikers sneller begrijpen wat er gebeurt
+        en wat de <strong>volgende actie</strong> is.
+      </p>
+    </section>
+
+    <section class="section">
+      <h3 data-i18n="sec3Title">Resultaat</h3>
+
+      <p data-i18n-html="sec3P1">
+        Na week 9 is de flow als geheel <strong>duidelijker</strong> en <strong>betrouwbaarder</strong> te demonstreren.
+        De kernstappen sluiten beter op elkaar aan, waardoor de app als een <strong>afgewerkt proces</strong> kan worden gepresenteerd.
+      </p>
+
+      <p data-i18n-html="sec3P2">
+        Het prototype is daarmee inhoudelijk klaar om in week 10 als <strong>eindversie</strong> te worden voorgesteld,
+        met een consistente en controleerbare gebruikerservaring.
+      </p>
+
+      <div class="week-nav-bar week-nav-bar--between">
+        <a href="Week 8.html" class="week-nav-link" data-i18n="prevLink">← Terug naar Week 8</a>
+        <a href="Week 10.html" class="week-nav-link" data-i18n="nextLink">Ga verder naar Week 10 →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="panel">
+    <span data-i18n="footer">© 2025 Daniëlla Ezigbo – Mijn website</span>
+  </footer>
+
+</div>
+
+<script>
+  /* ✅ Dropdown "Weken" (stabiel + exact zoals Week 1/2/3) */
+  const dropdown = document.querySelector(".dropdown");
+  const dropdownBtn = dropdown?.querySelector(".dropdown-btn");
+
+  if (dropdown && dropdownBtn) {
+    dropdownBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = dropdown.classList.toggle("open");
+      dropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    document.addEventListener("click", () => {
+      dropdown.classList.remove("open");
+      dropdownBtn.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        dropdown.classList.remove("open");
+        dropdownBtn.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+</script>
+
+<script>
+  /* ✅ TAAL (NL/FR/DE) – localStorage
+     ✅ ondersteunt data-i18n én data-i18n-html (nodig voor <strong>)
+  */
+  const I18N = {
+    nl: {
+      siteTitle: "Week 9",
+
+      /* ✅ FIX: Prototyping Tools 1 weg, alleen je naam */
+      siteSubline: "Daniëlla Ezigbo",
+
+      langLabel: "Taalkeuze",
+      navHome: "Homepage",
+      navAbout: "Over deze website",
+      navContact: "Contact",
+      navWeeks: "Weken",
+      week1: "Week 1", week2: "Week 2", week3: "Week 3", week4: "Week 4", week5: "Week 5",
+      week6: "Week 6", week7: "Week 7", week8: "Week 8", week9: "Week 9", week10: "Week 10",
+
+      pageTitle: "Week 9 – Flow en afronding",
+      breadcrumb: "Ontwerp > Prototyping > Week 9",
+      pill: "Flowcontrole",
+      metaText: "De gebruikersflow is nagekeken en verfijnd op logica en consistentie.",
+
+      summaryTitle: "Kernpunten van deze week",
+      summarySub: "Van afzonderlijke schermen naar één duidelijke, controleerbare flow",
+      sum1: "De volledige flow is getest van <strong>inloggen</strong> tot <strong>ticketselectie</strong> en <strong>bevestiging</strong>.",
+      sum2: "Overgangen tussen schermen zijn nagekeken op <strong>logische volgorde</strong> en <strong>duidelijke navigatie</strong>.",
+      sum3: "Tekst, knoppen en details zijn verfijnd om <strong>consistentie</strong> en <strong>begrijpelijkheid</strong> te versterken.",
+
+      sec1Title: "Doel en verwachtingen",
+      sec1P1:
+        "In week 9 lag de nadruk op het <strong>functioneel correct maken van de volledige gebruikersflow</strong>. Het prototype diende aan te tonen dat een gebruiker de kernstappen vlot kan doorlopen: <strong>inloggen</strong>, <strong>reis zoeken</strong>, <strong>ticket kiezen</strong> en het proces <strong>afronden</strong>.",
+      sec1P2:
+        "Er werd verwacht dat elke stap een <strong>duidelijke vervolgstap</strong> aanbiedt, dat de interface <strong>consistent</strong> blijft, en dat er geen onlogische sprongen of dubbelzinnige keuzes in het traject voorkomen.",
+
+      sec2Title: "Aanpak",
+      sec2P1:
+        "De volledige appflow is systematisch doorlopen en gecontroleerd op <strong>volledigheid</strong>, <strong>consistentie</strong> en <strong>begrijpelijkheid</strong>. Hierbij is specifiek gekeken naar de samenhang tussen <strong>accountstappen</strong> en <strong>ticketstappen</strong>, zodat het traject aanvoelt als één logisch geheel.",
+      sec2P2:
+        "Daarnaast zijn microteksten, knoppen en terugkoppeling nagekeken, zodat gebruikers sneller begrijpen wat er gebeurt en wat de <strong>volgende actie</strong> is.",
+
+      sec3Title: "Resultaat",
+      sec3P1:
+        "Na week 9 is de flow als geheel <strong>duidelijker</strong> en <strong>betrouwbaarder</strong> te demonstreren. De kernstappen sluiten beter op elkaar aan, waardoor de app als een <strong>afgewerkt proces</strong> kan worden gepresenteerd.",
+      sec3P2:
+        "Het prototype is daarmee inhoudelijk klaar om in week 10 als <strong>eindversie</strong> te worden voorgesteld, met een consistente en controleerbare gebruikerservaring.",
+
+      prevLink: "← Terug naar Week 8",
+      nextLink: "Ga verder naar Week 10 →",
+      footer: "© 2025 Daniëlla Ezigbo – Mijn website"
+    },
+
+    fr: {
+      siteTitle: "Semaine 9",
+      siteSubline: "Daniëlla Ezigbo",
+      langLabel: "Langue",
+      navHome: "Accueil",
+      navAbout: "À propos de ce site",
+      navContact: "Contact",
+      navWeeks: "Semaines",
+      week1: "Semaine 1", week2: "Semaine 2", week3: "Semaine 3", week4: "Semaine 4", week5: "Semaine 5",
+      week6: "Semaine 6", week7: "Semaine 7", week8: "Semaine 8", week9: "Semaine 9", week10: "Semaine 10",
+
+      pageTitle: "Semaine 9 – Flux et finalisation",
+      breadcrumb: "Conception > Prototypage > Semaine 9",
+      pill: "Contrôle du flux",
+      metaText: "Le parcours utilisateur a été vérifié et amélioré pour plus de logique et de cohérence.",
+
+      summaryTitle: "Points clés de la semaine",
+      summarySub: "D’écrans séparés vers un flux unique, clair et vérifiable",
+      sum1: "Le flux complet a été testé, de la <strong>connexion</strong> à la <strong>sélection du billet</strong> et à la <strong>confirmation</strong>.",
+      sum2: "Les transitions entre écrans ont été vérifiées afin d’assurer un <strong>ordre logique</strong> et une <strong>navigation claire</strong>.",
+      sum3: "Les textes, boutons et détails ont été affinés pour renforcer la <strong>cohérence</strong> et la <strong>compréhension</strong>.",
+
+      sec1Title: "Objectif et attentes",
+      sec1P1:
+        "En semaine 9, l’accent a été mis sur le fait de rendre le <strong>flux utilisateur complet fonctionnellement correct</strong>. Le prototype devait démontrer qu’un utilisateur peut suivre sans hésitation les étapes clés : <strong>se connecter</strong>, <strong>rechercher un trajet</strong>, <strong>choisir un billet</strong> et <strong>finaliser</strong> le processus.",
+      sec1P2:
+        "Il était attendu que chaque étape propose une <strong>suite claire</strong>, que l’interface reste <strong>cohérente</strong>, et qu’il n’y ait pas de sauts illogiques ou de choix ambigus dans le parcours.",
+
+      sec2Title: "Approche",
+      sec2P1:
+        "Le flux de l’application a été parcouru de manière systématique et contrôlé en termes de <strong>complétude</strong>, de <strong>cohérence</strong> et de <strong>compréhension</strong>. Une attention particulière a été portée à l’articulation entre les <strong>étapes de compte</strong> et les <strong>étapes de billets</strong>, afin que le parcours soit perçu comme un ensemble logique.",
+      sec2P2:
+        "Les micro-textes, boutons et retours ont également été revus, afin que l’utilisateur comprenne plus rapidement ce qui se passe et quelle est la <strong>prochaine action</strong>.",
+
+      sec3Title: "Résultat",
+      sec3P1:
+        "Après la semaine 9, le flux est <strong>plus clair</strong> et <strong>plus fiable</strong> à présenter. Les étapes clés s’enchaînent mieux, ce qui permet de présenter l’application comme un <strong>processus abouti</strong>.",
+      sec3P2:
+        "Le prototype est ainsi prêt, sur le fond, à être présenté en semaine 10 comme une <strong>version finale</strong>, avec une expérience cohérente et vérifiable.",
+
+      prevLink: "← Retour à la semaine 8",
+      nextLink: "Continuer vers la semaine 10 →",
+      footer: "© 2025 Daniëlla Ezigbo – Mon site"
+    },
+
+    de: {
+      siteTitle: "Woche 9",
+      siteSubline: "Daniëlla Ezigbo",
+      langLabel: "Sprache",
+      navHome: "Startseite",
+      navAbout: "Über diese Website",
+      navContact: "Kontakt",
+      navWeeks: "Wochen",
+      week1: "Woche 1", week2: "Woche 2", week3: "Woche 3", week4: "Woche 4", week5: "Woche 5",
+      week6: "Woche 6", week7: "Woche 7", week8: "Woche 8", week9: "Woche 9", week10: "Woche 10",
+
+      pageTitle: "Woche 9 – Flow und Abschluss",
+      breadcrumb: "Design > Prototyping > Woche 9",
+      pill: "Flow-Kontrolle",
+      metaText: "Der Nutzerfluss wurde geprüft und zur besseren Logik und Konsistenz verfeinert.",
+
+      summaryTitle: "Kernpunkte dieser Woche",
+      summarySub: "Von einzelnen Screens zu einem klaren, überprüfbaren Gesamtfluss",
+      sum1: "Der gesamte Flow wurde getestet – von <strong>Anmeldung</strong> bis <strong>Ticketauswahl</strong> und <strong>Bestätigung</strong>.",
+      sum2: "Übergänge zwischen Screens wurden auf <strong>logische Reihenfolge</strong> und <strong>klare Navigation</strong> geprüft.",
+      sum3: "Texte, Buttons und Details wurden verfeinert, um <strong>Konsistenz</strong> und <strong>Verständlichkeit</strong> zu stärken.",
+
+      sec1Title: "Ziel und Erwartungen",
+      sec1P1:
+        "In Woche 9 lag der Schwerpunkt darauf, den <strong>gesamten Nutzerfluss funktional korrekt</strong> zu machen. Der Prototyp sollte zeigen, dass ein Nutzer die Kernschritte ohne Zweifel durchlaufen kann: <strong>Anmelden</strong>, <strong>Reise suchen</strong>, <strong>Ticket wählen</strong> und den Prozess <strong>abschließen</strong>.",
+      sec1P2:
+        "Erwartet wurde, dass jeder Schritt eine <strong>klare Fortsetzung</strong> anbietet, dass die Oberfläche <strong>konsistent</strong> bleibt und dass keine unlogischen Sprünge oder mehrdeutigen Entscheidungen im Ablauf vorhanden sind.",
+
+      sec2Title: "Vorgehensweise",
+      sec2P1:
+        "Der vollständige App-Flow wurde systematisch durchlaufen und auf <strong>Vollständigkeit</strong>, <strong>Konsistenz</strong> und <strong>Verständlichkeit</strong> geprüft. Dabei wurde insbesondere die Verbindung zwischen <strong>Konto-Schritten</strong> und <strong>Ticket-Schritten</strong> betrachtet, sodass der Ablauf als ein logisches Ganzes wahrgenommen wird.",
+      sec2P2:
+        "Zusätzlich wurden Mikrotexte, Buttons und Rückmeldungen geprüft, damit Nutzer schneller verstehen, was geschieht und was die <strong>nächste Aktion</strong> ist.",
+
+      sec3Title: "Ergebnis",
+      sec3P1:
+        "Nach Woche 9 lässt sich der Flow insgesamt <strong>klarer</strong> und <strong>zuverlässiger</strong> demonstrieren. Die Kernschritte greifen besser ineinander, sodass die App als <strong>abgeschlossener Prozess</strong> präsentiert werden kann.",
+      sec3P2:
+        "Damit ist der Prototyp inhaltlich bereit, in Woche 10 als <strong>Endversion</strong> vorgestellt zu werden – mit einer konsistenten und überprüfbaren Nutzererfahrung.",
+
+      prevLink: "← Zurück zu Woche 8",
+      nextLink: "Weiter zu Woche 10 →",
+      footer: "© 2025 Daniëlla Ezigbo – Meine Website"
+    }
+  };
+
+  function getLang(){ return localStorage.getItem("siteLang") || "nl"; }
+
+  function applyLang(lang){
+    const dict = I18N[lang] || I18N.nl;
+    document.documentElement.setAttribute("lang", lang);
+
+    document.querySelectorAll(".lang-switch button").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const k = el.getAttribute("data-i18n");
+      if (dict[k] != null) el.textContent = dict[k];
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const k = el.getAttribute("data-i18n-html");
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+
+    /* ✅ actieve week tekst correct houden bij taalwissel */
+    const active = document.querySelector(".week-active");
+    if (active && dict.week9) active.textContent = dict.week9;
+  }
+
+  function setLang(lang){
+    localStorage.setItem("siteLang", lang);
+    applyLang(lang);
+  }
+
+  applyLang(getLang());
+
+  /* ✅ FIX: actieve taalknop visueel correct bij eerste load */
+  document.querySelectorAll(".lang-switch button").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.lang === getLang());
+    btn.addEventListener("click", () => setLang(btn.dataset.lang));
+  });
+</script>
+
+</body>
+</html>
